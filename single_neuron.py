@@ -212,4 +212,5 @@ for x_val, label in zip(X, y):
     z = b + np.dot(w, x_val)
     p = 1 / (1 + np.exp(-z))
     prediction = int(p >= 0.5)
-    print(f"{x_val}  probability={p:.4f}  predicted={prediction}  expected={label}")
+
+print("AND weights:", w, "AND bias:", b)
