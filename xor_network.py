@@ -1,34 +1,37 @@
 import numpy as np
+import matplotlib.pylab as plt
 
-#input
-X = [[0,0], [0,1], [1, 0], [1,1]] # All four possible input pairs
+#input XOR
+X = [[0,0], [0,1], [1, 1], [1,0]]
 
-x_val = [0,1]   # The one input pair we're passing through the network right now
-#labels
-y = [0, 1, 1, 0] # Correct XOR answer for each row in X, in the same order
+#output
+y = [0, 1, 0, 1]
 
-# Parameters learned when you trained the OR neuron
-or_weights = [8.6638602923948, 8.6638602923948]
-or_bias = -3.866779966647495
-# Parameters learned when you trained the AND neuron
-and_weights = [7.414311377625753, 7.414311377625753]
-and_bias = -11.294073552477853
+#learning rate for gradient descent 
+learning_rate = 0.01
+#accepted error tolerance to stop training
+tolerance = 0.000001
+#maximum epochs
+max_epochs = 1000
 
-# Each hidden neuron calculates its own raw score for the same x_val
-z_or = or_bias + np.dot(or_weights, x_val)
-z_and = and_bias + np.dot(and_weights, x_val)
-# Sigmoid turns each raw score into that neuron's output
-h_and = 1 / (1 + np.exp(-z_and)) # How strongly AND predicts 1 for x_val
-h_or = 1 / (1 + np.exp(-z_or))  # How strongly OR predicts 1 for x_val
-print(f"prob of OR {h_or}")
-print(f"prob of AND {h_and}")
+#generate reproducible random numbers
+rng = np.random.default_rng(42)
+w = rng.standard_normal(6)
+b = np.zeros(3)
+prev_loss = None
 
-# The final neuron receives these two numbers as its inputs
-hidden_outputs = [h_or, h_and]
-# You chose these parameters for the final neuron
-output_weights = [1, -1]  # +1 adds the OR signal, -1 subtracts the AND signal
-output_bias = -0.5  # Starting score before adding those two contributions
 
-z_out = output_bias + np.dot(output_weights, hidden_outputs) # Raw XOR score
-h_out = 1 / (1 + np.exp(-z_out))  # Predicted probability that XOR is 1 for x_val
-print(h_out)
+for epoch in range(max_epochs):
+    total_loss = 0
+    w_gradients = np.zeros(6)
+    b_gradients = np.zeros(3)
+    
+    for x_val, label in zip(X, y):
+       z1 = (x_val[0] * w[0]) + (x_val[1] * w[2]) + b[0]
+       z2 = (x_val[0] * w[1]) + (x_val[1] * w[3]) + b[1]
+       
+       h1 = 1/(1 + np.exp(-z1))
+       h2 = 1/(1 + np.exp(-z2))
+       
+       z_out = (h1 * w[4]) + (h2 * w[5]) + b[2]
+       p = 1/(1 + np.exp(-z_out))
