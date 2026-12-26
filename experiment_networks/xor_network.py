@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pylab as plt
 
 #input XOR
 X = [[0,0], [0,1], [1, 1], [1,0]]

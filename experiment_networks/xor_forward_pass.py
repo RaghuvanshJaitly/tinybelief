@@ -32,3 +32,4 @@ output_bias = -0.5  # Starting score before adding those two contributions
 z_out = output_bias + np.dot(output_weights, hidden_outputs) # Raw XOR score
 h_out = 1 / (1 + np.exp(-z_out))  # Predicted probability that XOR is 1 for x_val
 print(h_out)
+
